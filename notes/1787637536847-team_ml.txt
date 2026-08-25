@@ -1,0 +1,151 @@
+Core Goal
+Recommendation Systems provide personalized suggestions — products, movies, books, articles, or
+content — to individual users, with the goal of increasing engagement, retention, and conversion (i.e.,
+getting users to buy, watch, or interact more).
+Real-life analogy: Think of a knowledgeable bookstore owner who remembers every regular customer's
+taste. When a customer walks in, she doesn't recommend the same bestseller to everyone — she suggests
+something specifically tailored to that person's past preferences. A Recommendation System automates
+exactly this kind of personalized suggestion, but for millions of users simultaneously.
+Data Requirements
+Recommendation systems learn from two broad categories of user data:
+Type Description Examples
+Explicit Feedback The user directly tells us their preference Ratings (1–5 stars), likes/dislikes, written
+
+reviews
+Implicit Feedback Preference is inferred from behavior, not
+
+stated directly
+
+Click-throughs, page views, purchase history,
+watch time
+
+User/Item
+Attributes
+
+Descriptive metadata about users or items Demographics, item categories, tags, genre, cast
+
+Key distinction for students: Explicit feedback is more reliable (the user clearly said "I love this") but far
+rarer — most users never bother rating anything. Implicit feedback is far more abundant (everyone clicks
+and browses) but noisier — a long watch time might mean genuine interest, or it might just mean the user
+left the video playing in the background.
+Methodology — Five Core Approaches
+
+Approach How It Works Best Suited For
+Content-Based
+Filtering
+
+Recommends items similar to what the user liked
+before, based on the item's own features
+
+New items with no user history yet
+(cold-start); niche catalogs
+
+Collaborative
+Filtering (CF)
+
+Recommends based on the behavior of similar users
+(User-based) or items frequently interacted with
+together (Item-based)
+
+Large user bases with rich interaction
+data
+
+Matrix
+Factorization
+
+Decomposes the huge user-item matrix into smaller,
+hidden ("latent") factors, using techniques like SVD,
+ALS, or NMF
+
+Scalable systems; handles sparse data
+well (most users haven't rated most
+items)
+
+Hybrid Models Combine multiple approaches together (e.g.,
+Collaborative Filtering + Content-Based)
+
+Real-world production systems — this is
+what most companies actually deploy
+
+Deep Learning Neural networks (Autoencoders, Graph Neural
+Networks) capture complex, non-linear patterns
+
+Very large datasets with intricate
+relationships
+Understanding Content-Based Filtering vs. Collaborative Filtering
+Content-Based Filtering looks at the item's own features (genre, cast, description) and finds similar
+items — this is the same idea as Cosine Similarity, which you studied earlier in this course.
+Real-life example: If you watched an action movie starring a particular actor, Content-Based Filtering
+recommends other action movies with a similar cast or genre — purely based on the movie's own
+attributes, without needing to know what other users liked.
+Collaborative Filtering ignores item features entirely, and instead looks at patterns of user behavior:
+● User-based CF: "Users similar to you also liked this."
+● Item-based CF: "People who liked this item also liked that item."
+Real-life example: Amazon's "Customers who bought this also bought..." feature is a classic example of
+Item-based Collaborative Filtering — it doesn't need to understand what a product is, only which products
+tend to be purchased together by many different customers.
+Understanding Matrix Factorization
+Imagine a giant table (matrix) where rows are users, columns are items, and each cell holds a rating — but
+almost all cells are empty, since no user rates every single item. Matrix Factorization techniques (like SVD
+— Singular Value Decomposition) mathematically break this huge, sparse table into two much smaller
+tables of hidden "latent factors" — hidden characteristics (like "how much a user likes action movies" or
+"how much a movie leans toward comedy") that the algorithm discovers on its own, without being told
+what these factors mean.
+Why this matters: Multiplying these two smaller tables back together lets us predict the missing ratings
+— filling in what a user would likely rate an item they haven't seen yet.
+Evaluation Metrics
+Since recommendation quality is judged differently depending on the business goal, several specialized
+metrics are used:
+Metric Definition When to Use
+Precision@K Out of the top-K recommended items, what
+fraction were actually relevant?
+
+When showing an irrelevant recommendation is
+costly (e.g., wastes valuable screen space)
+
+Recall@K Out of all the relevant items that exist, what
+fraction did the top-K recommendations
+capture?
+
+When missing a relevant item is costly (e.g., a job
+search platform missing a perfect job match)
+
+NDCG@K Normalized Discounted Cumulative Gain —
+like Precision, but also rewards placing the
+most relevant items higher up in the list
+
+When the exact ranking order matters, not just
+whether an item appears at all
+
+RMSE / MAE Measures the error between predicted and
+actual ratings (the same regression metrics
+you studied earlier)
+
+Explicit feedback scenarios, like predicting star
+ratings
+
+Coverage What percentage of the total item catalog
+can the system actually recommend?
+
+Ensuring diversity — avoiding a system that only
+ever recommends the same 20 popular items
+
+Understanding NDCG with a simple example: Suppose a system recommends 3 movies, and the
+actually most relevant one appears 3rd, not 1st. Precision@3 would treat this the same as if the most
+relevant movie appeared 1st — but NDCG@3 penalizes this system for burying the best recommendation
+lower in the list, since real users are far more likely to notice items placed higher up.
+A note on Coverage: A recommendation system with high accuracy but low Coverage might just be
+recommending the same handful of blockbuster movies to everyone — technically "correct" often, but not
+very useful for content discovery. This is exactly the problem we saw earlier in the CineStream case study,
+where low content discovery was driving customer churn.
+Tools and Libraries
+Language/Tool Library Purpose
+Python Surprise Collaborative Filtering algorithms
+LightFM Hybrid recommendation models
+TensorFlow / PyTorch Deep learning-based recommenders
+implicit Fast ALS-based Matrix Factorization for implicit feedback
+Spark MLlib — Large-scale, distributed Collaborative Filtering
+Elasticsearch / Vector
+Databases
+
+e.g., FAISS Fast content-based similarity search across huge item catalogs
